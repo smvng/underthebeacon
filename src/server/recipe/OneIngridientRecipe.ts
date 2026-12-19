@@ -1,0 +1,28 @@
+import { CubeState } from "shared/cube/Cube";
+import { Recipe } from "./Recipe";
+
+class OneIngridientRecipeInput {
+    public ingname: string;
+
+    constructor(ingname: string) {
+        this.ingname = ingname;
+    }
+}
+
+class OneIngridientRecipe implements Recipe<OneIngridientRecipeInput> {
+    outputname: string;
+    outputstate: CubeState;
+    ingname: string;
+
+    constructor(ingname: string, outputname: string, outputstate: CubeState) {
+        this.outputname = outputname;
+        this.outputstate = outputstate;
+        this.ingname = ingname;
+    }
+
+    matches(recipeinput: OneIngridientRecipeInput): boolean {
+        return recipeinput.ingname === this.ingname;
+    }
+}
+
+export { OneIngridientRecipe, OneIngridientRecipeInput }
