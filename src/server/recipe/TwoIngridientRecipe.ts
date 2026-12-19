@@ -30,9 +30,11 @@ class TwoIngridientRecipe implements Recipe<TwoIngridientRecipeInput> {
     }
 
     matches(recipeinput: TwoIngridientRecipeInput): boolean {
-        return (recipeinput.ing1name === this.ing1name && recipeinput.ing2name === this.ing2name)
-            || (recipeinput.ing1name === this.ing2name && recipeinput.ing2name === this.ing1name);
+        return (
+            (recipeinput.ing1name === this.ing1name && recipeinput.ing2name === this.ing2name) ||
+            (recipeinput.ing1name === this.ing2name && recipeinput.ing2name === this.ing1name)
+        );
     }
 }
 
-export { TwoIngridientRecipe, TwoIngridientRecipeInput }
+export { TwoIngridientRecipe, TwoIngridientRecipeInput };

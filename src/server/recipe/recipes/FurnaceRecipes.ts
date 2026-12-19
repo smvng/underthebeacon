@@ -12,7 +12,7 @@ function fromkeys(output: RegistryKey<Cube>, ing: RegistryKey<Cube>) {
     fromkeyswithstate(output, output.get().newDefaultState(), ing);
 }
 
-print("Registering Furnace Recipes")
+print("Registering Furnace Recipes");
 
 fromkeys(AllCubes.LAVA_CUBE, AllCubes.STONE_CUBE);
 fromkeys(AllCubes.COPPER_CUBE, AllCubes.DIRT_CUBE);

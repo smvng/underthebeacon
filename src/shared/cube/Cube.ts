@@ -28,4 +28,4 @@ class CubeState {
     }
 }
 
-export { Cube, CubeState }
+export { Cube, CubeState };

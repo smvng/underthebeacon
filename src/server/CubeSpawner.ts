@@ -9,7 +9,7 @@ const ModelStates = new Map<string, CubeState>();
 
 function getRandomSpawnableKey(): RegistryKey<Cube> {
     const spawnableCubes = CUBES.getSpawnables();
-    const i = math.random(0, spawnableCubes.size()-1);
+    const i = math.random(0, spawnableCubes.size() - 1);
     const tospawn = spawnableCubes[i];
     return tospawn;
 }
@@ -17,7 +17,7 @@ function getRandomSpawnableKey(): RegistryKey<Cube> {
 function spawnCubeAt(cubename: string, cubestate: CubeState, cframe: CFrame) {
     let model = FolderCubeModels.FindFirstChild(cubename) as Model;
     if (model === undefined) {
-        warn("Cube \""+cubename+"\" has no model");
+        warn('Cube "' + cubename + '" has no model');
         return;
     }
     const newmodel = model.Clone();
@@ -28,4 +28,4 @@ function spawnCubeAt(cubename: string, cubestate: CubeState, cframe: CFrame) {
     newmodel.Parent = FolderCubes;
 }
 
-export { spawnCubeAt, getRandomSpawnableKey }
+export { spawnCubeAt, getRandomSpawnableKey };

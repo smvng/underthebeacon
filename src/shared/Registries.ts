@@ -25,7 +25,7 @@ class Registry<T extends defined> {
         this.regname = regname;
     }
 
-    register(name: string, value:T): RegistryKey<T> {
+    register(name: string, value: T): RegistryKey<T> {
         const key = new RegistryKey<T>(name, value);
         this.regmap.set(name, key);
         this.values.push(key);
@@ -35,7 +35,7 @@ class Registry<T extends defined> {
     get(name: string): RegistryKey<T> {
         const v = this.regmap.get(name);
         if (v === undefined) {
-            error(name+" not found in registry "+this.regname);
+            error(name + " not found in registry " + this.regname);
         }
         return v;
     }
@@ -49,4 +49,4 @@ class Registry<T extends defined> {
     }
 }
 
-export { Registry, RegistryKey }
+export { Registry, RegistryKey };

@@ -4,11 +4,10 @@ import { OneIngridientRecipe, OneIngridientRecipeInput } from "./OneIngridientRe
 import { TwoIngridientRecipe, TwoIngridientRecipeInput } from "./TwoIngridientRecipe";
 import { Hashable } from "shared/Hashable";
 
-
 class RecipeRegistry<RI extends Hashable, R extends Recipe<RI>> extends Registry<R> {
     protected cache: Map<number, R | undefined> = new Map();
 
-    findMatch(recipeinput: RI): R | undefined {
+    findFirstMatch(recipeinput: RI): R | undefined {
         const hash = recipeinput.hash();
         const quickrecipe = this.cache.get(hash);
         if (quickrecipe !== undefined) {
@@ -41,4 +40,4 @@ const COMBINING = new RecipeRegistry<TwoIngridientRecipeInput, TwoIngridientReci
 const FURNACE = new RecipeRegistry<OneIngridientRecipeInput, OneIngridientRecipe>("FURNACE");
 const PRESS = new RecipeRegistry<OneIngridientRecipeInput, OneIngridientRecipe>("PRESS");
 
-export { COMBINING, FURNACE, PRESS }
+export { COMBINING, FURNACE, PRESS };

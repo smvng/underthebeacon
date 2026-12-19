@@ -30,4 +30,4 @@ class OneIngridientRecipe implements Recipe<OneIngridientRecipeInput> {
     }
 }
 
-export { OneIngridientRecipe, OneIngridientRecipeInput }
+export { OneIngridientRecipe, OneIngridientRecipeInput };

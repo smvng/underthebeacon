@@ -21,4 +21,4 @@ class CubeProperties {
     }
 }
 
-export { CubeProperties }
+export { CubeProperties };

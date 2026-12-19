@@ -13,4 +13,4 @@ class BaseEvent {
     }
 }
 
-export { BaseEvent }
+export { BaseEvent };
