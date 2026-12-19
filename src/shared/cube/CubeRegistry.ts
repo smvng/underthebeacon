@@ -4,7 +4,7 @@ import { Cube } from "./Cube";
 class CubeRegistry extends Registry<Cube> {
     protected spawnables: RegistryKey<Cube>[] = [];
 
-    getSpawnables(): RegistryKey<Cube>[] {
+    GetSpawnables(): RegistryKey<Cube>[] {
         return this.spawnables;
     }
 

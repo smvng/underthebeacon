@@ -5,7 +5,7 @@ interface Recipe<T extends Hashable> {
     outputname: string;
     outputstate: CubeState;
 
-    matches(recipeinput: T): boolean;
+    Matches(recipeinput: T): boolean;
 }
 
 export { Recipe };

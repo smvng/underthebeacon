@@ -2,14 +2,14 @@ import { RegistryKey } from "shared/Registries";
 import { OneIngridientRecipe } from "../OneIngridientRecipe";
 import { FURNACE } from "../RecipeRegistry";
 import { Cube, CubeState } from "shared/cube/Cube";
-import { AllCubes } from "shared/cube/Cubes";
+import * as AllCubes from "shared/cube/Cubes";
 
 function fromkeyswithstate(output: RegistryKey<Cube>, outputstate: CubeState, ing: RegistryKey<Cube>) {
-    FURNACE.register(output.name(), new OneIngridientRecipe(ing.name(), output.name(), outputstate));
+    FURNACE.Register(output.Name(), new OneIngridientRecipe(ing.Name(), output.Name(), outputstate));
 }
 
 function fromkeys(output: RegistryKey<Cube>, ing: RegistryKey<Cube>) {
-    fromkeyswithstate(output, output.get().newDefaultState(), ing);
+    fromkeyswithstate(output, output.Get().NewDefaultState(), ing);
 }
 
 print("Registering Furnace Recipes");

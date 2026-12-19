@@ -11,7 +11,7 @@ class TwoIngridientRecipeInput implements Hashable {
         this.ing2name = ing2name;
     }
 
-    hash(): number {
+    Hash(): number {
         return stringHash(this.ing1name + this.ing2name);
     }
 }
@@ -29,7 +29,7 @@ class TwoIngridientRecipe implements Recipe<TwoIngridientRecipeInput> {
         this.ing2name = ing2name;
     }
 
-    matches(recipeinput: TwoIngridientRecipeInput): boolean {
+    Matches(recipeinput: TwoIngridientRecipeInput): boolean {
         return (
             (recipeinput.ing1name === this.ing1name && recipeinput.ing2name === this.ing2name) ||
             (recipeinput.ing1name === this.ing2name && recipeinput.ing2name === this.ing1name)

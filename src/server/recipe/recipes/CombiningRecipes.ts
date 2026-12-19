@@ -1,20 +1,20 @@
 import { COMBINING } from "../RecipeRegistry";
 import { TwoIngridientRecipe } from "../TwoIngridientRecipe";
-import { AllCubes } from "shared/cube/Cubes";
 import { RegistryKey } from "shared/Registries";
 import { Cube, CubeState } from "shared/cube/Cube";
+import * as AllCubes from "shared/cube/Cubes";
 
 function fromkeyswithstate(
     output: RegistryKey<Cube>,
     outputstate: CubeState,
     ing1: RegistryKey<Cube>,
-    ing2: RegistryKey<Cube>,
+    ing2: RegistryKey<Cube>
 ) {
-    COMBINING.register(output.name(), new TwoIngridientRecipe(ing1.name(), ing2.name(), output.name(), outputstate));
+    COMBINING.Register(output.Name(), new TwoIngridientRecipe(ing1.Name(), ing2.Name(), output.Name(), outputstate));
 }
 
 function fromkeys(output: RegistryKey<Cube>, ing1: RegistryKey<Cube>, ing2: RegistryKey<Cube>) {
-    fromkeyswithstate(output, output.get().newDefaultState(), ing1, ing2);
+    fromkeyswithstate(output, output.Get().NewDefaultState(), ing1, ing2);
 }
 
 print("Registering Combining Recipes");

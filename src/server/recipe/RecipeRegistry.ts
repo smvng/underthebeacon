@@ -7,15 +7,15 @@ import { Hashable } from "shared/Hashable";
 class RecipeRegistry<RI extends Hashable, R extends Recipe<RI>> extends Registry<R> {
     protected cache: Map<number, R | undefined> = new Map();
 
-    findFirstMatch(recipeinput: RI): R | undefined {
-        const hash = recipeinput.hash();
+    FindFirstMatch(recipeinput: RI): R | undefined {
+        const hash = recipeinput.Hash();
         const quickrecipe = this.cache.get(hash);
         if (quickrecipe !== undefined) {
             return quickrecipe;
         }
         for (const recipekey of this.values) {
-            const recipe = recipekey.get();
-            if (recipe.matches(recipeinput)) {
+            const recipe = recipekey.Get();
+            if (recipe.Matches(recipeinput)) {
                 this.cache.set(hash, recipe);
                 return recipe;
             }
@@ -24,11 +24,11 @@ class RecipeRegistry<RI extends Hashable, R extends Recipe<RI>> extends Registry
         return undefined;
     }
 
-    findAllMatches(recipeinput: RI): R[] {
+    FindAllMatches(recipeinput: RI): R[] {
         const recipelist: R[] = [];
         for (const recipekey of this.values) {
-            const recipe = recipekey.get();
-            if (recipe.matches(recipeinput)) {
+            const recipe = recipekey.Get();
+            if (recipe.Matches(recipeinput)) {
                 recipelist.push(recipe);
             }
         }

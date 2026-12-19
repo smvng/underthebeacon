@@ -4,7 +4,7 @@ class CubeProperties {
         this.immortal = true;
         return this;
     }
-    isImmortal(): boolean {
+    IsImmortal(): boolean {
         return this.immortal;
     }
 
@@ -13,10 +13,10 @@ class CubeProperties {
         this.maxDurability = maxDurability;
         return this;
     }
-    getMaxDurability(): number {
+    GetMaxDurability(): number {
         return this.maxDurability;
     }
-    isDamageable(): boolean {
+    IsDamageable(): boolean {
         return this.maxDurability === 0;
     }
 }

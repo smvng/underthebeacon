@@ -7,11 +7,11 @@ class RegistryKey<T extends defined> {
         this.keyvalue = keyvalue;
     }
 
-    name(): string {
+    Name(): string {
         return this.keyname;
     }
 
-    get(): T {
+    Get(): T {
         return this.keyvalue;
     }
 }
@@ -25,14 +25,14 @@ class Registry<T extends defined> {
         this.regname = regname;
     }
 
-    register(name: string, value: T): RegistryKey<T> {
+    Register(name: string, value: T): RegistryKey<T> {
         const key = new RegistryKey<T>(name, value);
         this.regmap.set(name, key);
         this.values.push(key);
         return key;
     }
 
-    get(name: string): RegistryKey<T> {
+    Get(name: string): RegistryKey<T> {
         const v = this.regmap.get(name);
         if (v === undefined) {
             error(name + " not found in registry " + this.regname);
@@ -40,11 +40,11 @@ class Registry<T extends defined> {
         return v;
     }
 
-    getAll(): RegistryKey<T>[] {
+    GetAll(): RegistryKey<T>[] {
         return this.values;
     }
 
-    name(): string {
+    Name(): string {
         return this.regname;
     }
 }

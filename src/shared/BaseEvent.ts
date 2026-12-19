@@ -2,13 +2,13 @@ class BaseEvent {
     protected cancellable: boolean = true;
     protected iscancelled: boolean = false;
 
-    cancel(): void {
+    Cancel(): void {
         if (this.cancellable) {
             this.iscancelled = true;
         }
     }
 
-    isCancelled(): boolean {
+    IsCancelled(): boolean {
         return this.iscancelled;
     }
 }

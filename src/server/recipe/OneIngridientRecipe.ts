@@ -9,7 +9,7 @@ class OneIngridientRecipeInput implements Hashable {
         this.ingname = ingname;
     }
 
-    hash(): number {
+    Hash(): number {
         return stringHash(this.ingname);
     }
 }
@@ -25,7 +25,7 @@ class OneIngridientRecipe implements Recipe<OneIngridientRecipeInput> {
         this.ingname = ingname;
     }
 
-    matches(recipeinput: OneIngridientRecipeInput): boolean {
+    Matches(recipeinput: OneIngridientRecipeInput): boolean {
         return recipeinput.ingname === this.ingname;
     }
 }

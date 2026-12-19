@@ -1,18 +1,17 @@
-import { RegistryKey } from "shared/Registries";
 import { CubeProperties } from "./CubeProperties";
 
 class Cube {
     protected properties: CubeProperties;
-    getProperties(): CubeProperties {
+    GetProperties(): CubeProperties {
         return this.properties;
     }
 
-    newDefaultState(): CubeState {
+    NewDefaultState(): CubeState {
         return new CubeState(this);
     }
 
-    newSpawnableState(): CubeState {
-        return this.newDefaultState();
+    NewSpawnableState(): CubeState {
+        return this.NewDefaultState();
     }
 
     constructor(properties: CubeProperties) {

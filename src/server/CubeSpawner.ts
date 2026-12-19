@@ -1,5 +1,5 @@
-import { FolderCubeModels } from "./ServerFolders";
-import { FolderCubes } from "shared/SharedFolders";
+import { FOLDER_CUBE_MODELS } from "./ServerFolders";
+import { FOLDER_CUBES } from "shared/SharedFolders";
 import { CUBES } from "shared/cube/CubeRegistry";
 import { Cube, CubeState } from "shared/cube/Cube";
 import { RegistryKey } from "shared/Registries";
@@ -8,14 +8,14 @@ import { HttpService } from "@rbxts/services";
 const ModelStates = new Map<string, CubeState>();
 
 function getRandomSpawnableKey(): RegistryKey<Cube> {
-    const spawnableCubes = CUBES.getSpawnables();
+    const spawnableCubes = CUBES.GetSpawnables();
     const i = math.random(0, spawnableCubes.size() - 1);
     const tospawn = spawnableCubes[i];
     return tospawn;
 }
 
 function spawnCubeAt(cubename: string, cubestate: CubeState, cframe: CFrame) {
-    let model = FolderCubeModels.FindFirstChild(cubename) as Model;
+    const model = FOLDER_CUBE_MODELS.FindFirstChild(cubename) as Model;
     if (model === undefined) {
         warn('Cube "' + cubename + '" has no model');
         return;
@@ -25,7 +25,7 @@ function spawnCubeAt(cubename: string, cubestate: CubeState, cframe: CFrame) {
     ModelStates.set(id, cubestate);
     newmodel.SetAttribute("stateid", id);
     newmodel.PivotTo(cframe);
-    newmodel.Parent = FolderCubes;
+    newmodel.Parent = FOLDER_CUBES;
 }
 
 export { spawnCubeAt, getRandomSpawnableKey };
