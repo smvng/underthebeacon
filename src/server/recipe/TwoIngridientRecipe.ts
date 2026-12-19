@@ -1,13 +1,18 @@
 import { CubeState } from "shared/cube/Cube";
 import { Recipe } from "./Recipe";
+import { Hashable, stringHash } from "shared/Hashable";
 
-class TwoIngridientRecipeInput {
+class TwoIngridientRecipeInput implements Hashable {
     public ing1name: string;
     public ing2name: string;
 
     constructor(ing1name: string, ing2name: string) {
         this.ing1name = ing1name;
         this.ing2name = ing2name;
+    }
+
+    hash(): number {
+        return stringHash(this.ing1name + this.ing2name);
     }
 }
 
