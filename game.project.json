@@ -1,5 +1,5 @@
 {
-    "name": "underthebeacon",
+    "name": "game",
     "globIgnorePaths": ["**/package.json", "**/tsconfig.json"],
     "tree": {
         "$className": "DataModel",
@@ -20,6 +20,11 @@
                     }
                 }
             },
+            "effects": {
+                "$className": "Folder",
+                "$path": "assets/effects",
+                "$ignoreUnknownInstances": true
+            },
             "sharedTS": {
                 "$path": "out/shared"
             }
@@ -36,7 +41,7 @@
         "ServerStorage": {
             "$className": "ServerStorage",
             "models": {
-                "$path": "models",
+                "$path": "assets/models",
                 "$ignoreUnknownInstances": true
             }
         },

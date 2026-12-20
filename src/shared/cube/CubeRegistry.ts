@@ -9,7 +9,7 @@ class CubeRegistry extends Registry<Cube> {
     }
 
     Spawnable(name: string, cube: Cube): RegistryKey<Cube> {
-        const c = super.register(name, cube);
+        const c = super.Register(name, cube);
         this.spawnables.push(c);
         return c;
     }

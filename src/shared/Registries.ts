@@ -35,7 +35,7 @@ class Registry<T extends defined> {
     Get(name: string): RegistryKey<T> {
         const v = this.regmap.get(name);
         if (v === undefined) {
-            error(name + " not found in registry " + this.regname);
+            error(`"${name}" not found in registry ${this.regname}`);
         }
         return v;
     }
