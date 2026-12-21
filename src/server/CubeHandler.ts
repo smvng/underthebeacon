@@ -35,7 +35,7 @@ function addWorldCubeConnections(cubeModel: Model): void {
 /** creates a completely new unique cube at cframe */
 function spawnCubeAt(cubeKey: RegistryKey<CubeType>, cubeState: CubeState, cframe: CFrame): void {
     const cubeName = cubeKey.Name();
-    const model = FOLDER_CUBE_MODELS.FindFirstChild(cubeName) as Model;
+    const model = FOLDER_CUBE_MODELS.FindFirstChild(cubeName, true) as Model;
     if (model === undefined) {
         warn('Cube "' + cubeName + '" has no model');
         return;

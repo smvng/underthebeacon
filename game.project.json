@@ -5,7 +5,10 @@
         "$className": "DataModel",
         "ServerScriptService": {
             "$className": "ServerScriptService",
-            "serverTS": {
+            "server_packages": {
+                "$path": "ServerPackages"
+            },
+            "server_generated": {
                 "$path": "out/server"
             }
         },
@@ -20,12 +23,15 @@
                     }
                 }
             },
+            "packages": {
+                "$path": "Packages"
+            },
             "effects": {
                 "$className": "Folder",
                 "$path": "assets/effects",
                 "$ignoreUnknownInstances": true
             },
-            "sharedTS": {
+            "shared_generated": {
                 "$path": "out/shared"
             }
         },
@@ -33,7 +39,7 @@
             "$className": "StarterPlayer",
             "StarterPlayerScripts": {
                 "$className": "StarterPlayerScripts",
-                "clientTS": {
+                "client_generated": {
                     "$path": "out/client"
                 }
             }

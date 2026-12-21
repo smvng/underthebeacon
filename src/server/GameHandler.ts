@@ -2,6 +2,7 @@ import { Players, RunService } from "@rbxts/services";
 import { MODEL_STATES, spawnCubesLoop } from "./CubeHandler";
 import { FOLDER_CUBES } from "shared/SharedFolders";
 import { CUBE_GROUND_TICK_SPEED, CUBE_HOLD_TICK_SPEED, CUBE_MODEL_TAG, CUBE_STATE_ID } from "./CubeModel";
+import { initServerCmdr } from "./cmdr/CmdrServerHandler";
 
 function tick(): void {
     for (const cubeModel of FOLDER_CUBES.GetChildren()) {
@@ -57,6 +58,7 @@ function startAsGame() {
     Players.GetPlayers().forEach(loadPlayer);
     RunService.Heartbeat.Connect(tick);
     coroutine.wrap(spawnCubesLoop)();
+    initServerCmdr();
 }
 
 function startAsTutorial() {
