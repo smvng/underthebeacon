@@ -1,14 +1,14 @@
 import { RegistryKey } from "shared/Registries";
 import { OneIngridientRecipe } from "../OneIngridientRecipe";
 import { FURNACE } from "../RecipeRegistry";
-import { Cube, CubeState } from "shared/cube/Cube";
-import * as AllCubes from "shared/cube/Cubes";
+import { CubeType, CubeState } from "shared/cube/CubeType";
+import * as AllCubes from "shared/cube/CubeTypes";
 
-function fromkeyswithstate(output: RegistryKey<Cube>, outputstate: CubeState, ing: RegistryKey<Cube>) {
+function fromkeyswithstate(output: RegistryKey<CubeType>, outputstate: CubeState, ing: RegistryKey<CubeType>) {
     FURNACE.Register(output.Name(), new OneIngridientRecipe(ing.Name(), output.Name(), outputstate));
 }
 
-function fromkeys(output: RegistryKey<Cube>, ing: RegistryKey<Cube>) {
+function fromkeys(output: RegistryKey<CubeType>, ing: RegistryKey<CubeType>) {
     fromkeyswithstate(output, output.Get().NewDefaultState(), ing);
 }
 

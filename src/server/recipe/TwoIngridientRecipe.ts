@@ -1,4 +1,4 @@
-import { CubeState } from "shared/cube/Cube";
+import { CubeState } from "shared/cube/CubeType";
 import { Recipe } from "./Recipe";
 import { Hashable, stringHash } from "shared/Hashable";
 

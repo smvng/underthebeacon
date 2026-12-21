@@ -48,6 +48,8 @@ export default defineConfig([
             camelcase: "off",
             "prettier/prettier": "warn",
 
+            "@typescript-eslint/no-namespace": "off",
+
             "@typescript-eslint/naming-convention": [
                 "error",
                 {

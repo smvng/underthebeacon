@@ -1,9 +1,11 @@
 {
     "recommendations": [
+        "ms-vscode.vscode-typescript-next",
         "roblox-ts.vscode-roblox-ts",
         "dbaeumer.vscode-eslint",
         "evaera.vscode-rojo",
         "esbenp.prettier-vscode",
-        "idered.npm"
+        "idered.npm",
+        "Nightrains.robloxlsp"
     ]
 }

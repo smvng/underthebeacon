@@ -32,7 +32,17 @@ class Registry<T extends defined> {
         return key;
     }
 
-    Get(name: string): RegistryKey<T> {
+    /** this is pretty slow, use only if you really need to */
+    Find(value: T): RegistryKey<T> | undefined {
+        for (const [, key] of this.regmap) {
+            if (value === key.Get()) {
+                return key;
+            }
+        }
+        return undefined;
+    }
+
+    Get(name: string): RegistryKey<T> | undefined {
         const v = this.regmap.get(name);
         if (v === undefined) {
             error(`"${name}" not found in registry ${this.regname}`);
@@ -40,7 +50,7 @@ class Registry<T extends defined> {
         return v;
     }
 
-    GetAll(): RegistryKey<T>[] {
+    GetKeys(): RegistryKey<T>[] {
         return this.values;
     }
 

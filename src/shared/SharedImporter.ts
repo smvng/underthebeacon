@@ -1,1 +1,1 @@
-import "shared/cube/Cubes";
+import "shared/cube/CubeTypes";

@@ -1,4 +1,4 @@
-import { CubeState } from "shared/cube/Cube";
+import { CubeState } from "shared/cube/CubeType";
 import { Hashable } from "shared/Hashable";
 
 interface Recipe<T extends Hashable> {
