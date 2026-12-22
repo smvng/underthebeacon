@@ -1,9 +1,10 @@
 import { Living } from "shared/Living";
-import { CubeProperties, DEFAULT_CUBE_PROPERTIES } from "./CubeProperties";
+import { ICubeProperties, DEFAULT_CUBE_PROPERTIES } from "./ICubeProperties";
+import { Codec } from "shared/encoding/Codec";
 
 class CubeType {
-    protected properties: CubeProperties;
-    GetProperties(): CubeProperties {
+    protected properties: ICubeProperties;
+    GetProperties(): ICubeProperties {
         return this.properties;
     }
 
@@ -23,7 +24,7 @@ class CubeType {
         print("used");
     }
 
-    constructor(properties: Partial<CubeProperties>) {
+    constructor(properties: Partial<ICubeProperties>) {
         const resolved = { ...DEFAULT_CUBE_PROPERTIES, ...properties };
         this.properties = resolved;
     }
@@ -34,6 +35,7 @@ class CubeType {
 }
 
 class CubeState {
+    protected codec: CubeStateCodec;
     protected cubeType: CubeType;
     protected durability: number = 0;
     protected cooldownStart: number = 0;
@@ -48,6 +50,7 @@ class CubeState {
         if (maxDurability !== undefined) {
             this.durability = maxDurability;
         }
+        this.codec = new CubeStateCodec(this);
     }
 
     GetCubeType(): CubeType {
@@ -85,6 +88,16 @@ class CubeState {
 
     GetNextHoldTickTime(): number {
         return this.nextHoldTick;
+    }
+}
+
+class CubeStateCodec extends Codec<CubeState> {
+    EncodeFromSelf(): string {
+        return "";
+    }
+
+    DecodeToSelf(data: string): void {
+        this.item.SetDurability(77); // TODO:implement actual decoding
     }
 }
 

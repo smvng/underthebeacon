@@ -1,21 +1,19 @@
-import { ServerScriptService } from "@rbxts/services";
-import { CmdrServer } from "shared/cmdr/Cmdr";
+import { DEVELOPER_USER_IDS } from "server/Auth";
+import { FOLDER_SERVER_GENERATED, FOLDER_SERVER_PACKAGES } from "server/ServerPaths";
+import { ICmdrServer } from "shared/cmdr/Cmdr";
 
-const Generated = ServerScriptService.WaitForChild("server_generated"); // /src/server
-const Commands = Generated.WaitForChild("cmdr").WaitForChild("commands"); // /src/server/cmdr/commands
-const Types = Generated.WaitForChild("cmdr").WaitForChild("types"); // /src/server/cmdr/types
-const Packages = ServerScriptService.WaitForChild("server_packages");
-const CmdrModule = Packages.WaitForChild("Cmdr") as ModuleScript;
+const Commands = FOLDER_SERVER_GENERATED.WaitForChild("cmdr").WaitForChild("commands"); // /src/server/cmdr/commands
+const Types = FOLDER_SERVER_GENERATED.WaitForChild("cmdr").WaitForChild("types"); // /src/server/cmdr/types
+const CmdrModule = FOLDER_SERVER_PACKAGES.WaitForChild("Cmdr") as ModuleScript;
 
 const PublicCommandGroups: string[] = ["DefaultUtil", "Help", "UserAlias"];
-const DeveloperUserIds: number[] = [3798347441];
 
 function initServerCmdr() {
     print(`Initializing Server Cmdr`);
     if (CmdrModule === undefined) {
         return;
     }
-    const cmdr = require(CmdrModule) as CmdrServer;
+    const cmdr = require(CmdrModule) as ICmdrServer;
     cmdr.Registry.RegisterTypesIn(Types);
     cmdr.Registry.RegisterDefaultCommands();
     cmdr.Registry.RegisterCommandsIn(Commands);
@@ -25,10 +23,10 @@ function initServerCmdr() {
         if (PublicCommandGroups.indexOf(group) !== -1) {
             return undefined;
         }
-        if (DeveloperUserIds.indexOf(player.UserId) !== -1) {
+        if (DEVELOPER_USER_IDS.indexOf(player.UserId) !== -1) {
             return undefined;
         }
-        return "Must be a Developer to use these commands!";
+        return "Not authorized to use these commands!";
     });
 }
 

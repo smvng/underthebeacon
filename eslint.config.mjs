@@ -55,6 +55,11 @@ export default defineConfig([
             "@typescript-eslint/naming-convention": [
                 "error",
                 {
+                    selector: "interface",
+                    format: ["PascalCase"],
+                    prefix: ["I"]
+                },
+                {
                     selector: "variable",
                     format: ["camelCase", "UPPER_CASE"],
                     leadingUnderscore: "allow"

@@ -5,7 +5,8 @@
     "main": "index.js",
     "scripts": {
         "build": "rbxtsc",
-        "watch": "rbxtsc -w"
+        "watch": "rbxtsc -w",
+        "lintscan": "eslint ."
     },
     "keywords": [],
     "author": "",
@@ -27,6 +28,7 @@
         "typescript": "^5.9.3"
     },
     "dependencies": {
+        "@rbxts/lemon-signal": "^1.2.0",
         "@rbxts/services": "^1.6.0",
         "typescript-eslint": "^8.76.0"
     }

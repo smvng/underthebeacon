@@ -1,17 +1,14 @@
-export interface ProfileStore {
-    New: <D>(name: string, defaultProfile: D) => Store<D>;
+export interface IProfileStore {
+    New: <D>(name: string, defaultProfile: D) => IStore<D>;
 }
 
-export type ProfileUserIdMap = Map<number, PlayerProfiles>;
-
-export interface PlayerProfiles {
-    PlayerData: Profile<PlayerData>;
-    SaveData: Profile<SaveData>;
-    SaveCubes: Profile<SaveCubes>;
-    SaveBuildings: Profile<SaveBuildings>;
+export interface ISaveDatas {
+    SaveData: IProfile<ISaveData>;
+    SaveCubes: IProfile<ISaveCubes>;
+    SaveBuildings: IProfile<ISaveBuildings>;
 }
 
-export interface Profile<D> {
+export interface IProfile<D> {
     Data: D;
     AddUserId: (userId: number) => void;
     Reconcile: () => void;
@@ -19,26 +16,26 @@ export interface Profile<D> {
     OnSessionEnd: RBXScriptSignal;
 }
 
-export interface SessionHelper {
+export interface ISessionHelper {
     Cancel: () => boolean;
 }
 
-export interface Store<D> {
-    StartSessionAsync: (name: string, helper: SessionHelper) => Profile<D>;
+export interface IStore<D> {
+    StartSessionAsync: (name: string, helper: ISessionHelper) => IProfile<D>;
 }
-export interface PlayerData {
+export interface IPlayerData {
     money: number;
 }
 
-export interface SaveData {
+export interface ISaveData {
     saveName: string;
     seed: number;
 }
 
-export interface SaveCubes {
+export interface ISaveCubes {
     codedcubes: string[];
 }
 
-export interface SaveBuildings {
+export interface ISaveBuildings {
     codedbuildings: string[];
 }

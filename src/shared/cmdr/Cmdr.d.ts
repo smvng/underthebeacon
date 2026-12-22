@@ -1,39 +1,39 @@
 export type CmdrGroup = "Developer" | "Sandbox" | "DefaultUtil" | "DefaultAdmin" | "Help" | "UserAlias";
 export type CmdrType = "player" | "players" | "string" | "boolean" | "number" | "cube";
 
-export type CmdrTypeDefintion = (registry: CmdrRegistry) => void;
+export type CmdrTypeDefintion = (registry: ICmdrRegistry) => void;
 
-export interface CmdrArgumentContext {
-    Command: CmdrCommandContext;
+export interface ICmdrArgumentContext {
+    Command: ICmdrCommandContext;
     Type: CmdrType;
     Name: string;
-    Object: CmdrArgumentDefinition;
+    Object: ICmdrArgumentDefinition;
     Required: boolean;
     Executor: Player;
     RawValue: string;
     RawSegments: string[];
 }
 
-export interface CmdrCommandContext {
+export interface ICmdrCommandContext {
     RawText: string;
-    Object: CmdrCommandDefinition;
+    Object: ICmdrCommandDefinition;
     Group: CmdrGroup;
     Executor: Player;
-    ArgumentDefinitions: CmdrArgumentDefinition[];
+    ArgumentDefinitions: ICmdrArgumentDefinition[];
     RawArguments: string[];
-    Arguments: CmdrArgumentContext[];
+    Arguments: ICmdrArgumentContext[];
 }
 
-export interface CmdrArgumentDefinition {
+export interface ICmdrArgumentDefinition {
     Type: CmdrType;
     Name: string;
     Description: string;
     Optional: boolean;
 }
 
-export type CmdrArgumentLike = CmdrArgumentDefinition | ((ctx: CmdrCommandContext) => CmdrArgumentDefinition);
+export type CmdrArgumentLike = ICmdrArgumentDefinition | ((ctx: ICmdrCommandContext) => ICmdrArgumentDefinition);
 
-export interface CmdrCommandDefinition {
+export interface ICmdrCommandDefinition {
     Name: string;
     Aliases: string[];
     Description: string;
@@ -41,39 +41,39 @@ export interface CmdrCommandDefinition {
     Args: CmdrArgumentLike[];
 }
 
-export type CmdrCommand = (ctx: CmdrCommandContext, ...args: unknown[]) => string;
+export type CmdrCommand = (ctx: ICmdrCommandContext, ...args: unknown[]) => string;
 
-export interface CmdrHookContext {
+export interface ICmdrHookContext {
     Executor: Player;
     Group: CmdrGroup;
 }
 
-export interface CmdrRegistry {
-    Cmdr: CmdrServer;
-    RegisterDefaultCommands(this: CmdrRegistry, groups?: string[] | Callback): void;
-    RegisterCommandsIn(this: CmdrRegistry, container: Instance): void;
-    RegisterTypesIn(this: CmdrRegistry, container: Instance): void;
-    RegisterHooksIn(this: CmdrRegistry, container: Instance): void;
+export interface ICmdrRegistry {
+    Cmdr: ICmdrServer;
+    RegisterDefaultCommands(this: ICmdrRegistry, groups?: string[] | Callback): void;
+    RegisterCommandsIn(this: ICmdrRegistry, container: Instance): void;
+    RegisterTypesIn(this: ICmdrRegistry, container: Instance): void;
+    RegisterHooksIn(this: ICmdrRegistry, container: Instance): void;
     RegisterType(name: string, newtype: unknown): void;
     RegisterHook(
-        this: CmdrRegistry,
+        this: ICmdrRegistry,
         hookName: "BeforeRun" | "AfterRun",
-        callback: (context: CmdrHookContext) => string | undefined,
+        callback: (context: ICmdrHookContext) => string | undefined,
         priority?: number
     ): void;
 }
 
-export interface CmdrUtil {
+export interface ICmdrUtil {
     MakeEnumType: (name: string, values: unknown[]) => unknown;
 }
 
-export interface CmdrServer {
-    Registry: CmdrRegistry;
-    Util: CmdrUtil;
+export interface ICmdrServer {
+    Registry: ICmdrRegistry;
+    Util: ICmdrUtil;
 }
 
-export interface CmdrClient {
-    Registry: CmdrRegistry;
-    SetActivationKeys(this: CmdrClient, keys: Enum.KeyCode[]): void;
-    SetPlaceName(this: CmdrClient, name: string): void;
+export interface ICmdrClient {
+    Registry: ICmdrRegistry;
+    SetActivationKeys(this: ICmdrClient, keys: Enum.KeyCode[]): void;
+    SetPlaceName(this: ICmdrClient, name: string): void;
 }

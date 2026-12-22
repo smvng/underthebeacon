@@ -2,7 +2,7 @@
 	<Meta name="ExplicitAutoJoints">true</Meta>
 	<External>null</External>
 	<External>nil</External>
-	<Item class="Model" referent="RBX6EABDDC978E542D7A151CEC504839294">
+	<Item class="Model" referent="RBX2E62F40558AC4AADBD8164409AE48495">
 		<Properties>
 			<Content name="ExplorerIconContent">
 				<null></null>
@@ -30,7 +30,7 @@
 			</Vector3>
 			<token name="ModelStreamingMode">0</token>
 			<bool name="NeedsPivotMigration">false</bool>
-			<Ref name="PrimaryPart">RBXF683F90DC86E4F65846122897BA93F15</Ref>
+			<Ref name="PrimaryPart">RBX2A0EBB8D483549C49B965F696D744C6D</Ref>
 			<float name="ScaleFactor">1</float>
 			<SharedString name="SlimHash">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 			<SharedString name="SlimNormalizationData">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
@@ -58,7 +58,7 @@
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">5umqlMD6lIQfEKiS2gvAdA==</SharedString>
 		</Properties>
-		<Item class="Part" referent="RBXF683F90DC86E4F65846122897BA93F15">
+		<Item class="Part" referent="RBX2A0EBB8D483549C49B965F696D744C6D">
 			<Properties>
 				<token name="shape">1</token>
 				<token name="formFactorRaw">1</token>

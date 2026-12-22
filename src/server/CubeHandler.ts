@@ -1,5 +1,5 @@
-import { FOLDER_CUBE_MODELS } from "./ServerFolders";
-import { FOLDER_CUBES } from "shared/SharedFolders";
+import { FOLDER_CUBE_MODELS } from "./ServerPaths";
+import { FOLDER_WORLD_CUBES } from "shared/SharedPaths";
 import { CUBE_TYPES } from "shared/cube/CubeTypeRegistry";
 import { CubeState, CubeType } from "shared/cube/CubeType";
 import { HttpService, Workspace } from "@rbxts/services";
@@ -9,23 +9,30 @@ import { CUBE_GROUND_TICK_SPEED, CUBE_HOLD_TICK_SPEED, CUBE_MODEL_TAG, CUBE_STAT
 import { COMBINING } from "./recipe/RecipeRegistry";
 import { TwoIngridientRecipeInput } from "./recipe/TwoIngridientRecipe";
 
-const CUBE_SPAWN_SPEED_MULT_ATTR = "CubeSpawnSpeedMult";
-const CUBE_COMBINE_COOLDOWN_END_ATTR = "CubeCombineCooldownEnd";
-const CUBE_COMBINE_COOLDOWN = 0.5;
-const MODEL_STATES = new Map<string, CubeState>();
+export const CUBE_NATURAL_SPAWN_LIMIT = 225;
+export const CUBE_LOWCOUNT = 30; // if <25 then lowcount
+export const CUBE_LOWCOUNT_DELAY = 0.15;
+export const CUBE_MIDCOUNT_DELAY = 2; // if >25 & <80 then midcount
+export const CUBE_HIGHCOUNT = 80; // if >80 then highcount
+export const CUBE_HIGHCOUNT_DELAY = 11;
 
-function initWorkspaceAttrs(): void {
+export const CUBE_SPAWN_SPEED_MULT_ATTR = "CubeSpawnSpeedMult";
+export const CUBE_COMBINE_COOLDOWN_END_ATTR = "CubeCombineCooldownEnd";
+export const CUBE_COMBINE_COOLDOWN = 0.5;
+export const MODEL_STATES = new Map<string, CubeState>();
+
+export function initWorkspaceAttrs(): void {
     Workspace.SetAttribute(CUBE_SPAWN_SPEED_MULT_ATTR, 1);
     Workspace.SetAttribute(CUBE_COMBINE_COOLDOWN_END_ATTR, 0);
 }
 
-function getRandomSpawnableState(): CubeState {
+export function getRandomSpawnableState(): CubeState {
     const i = math.random(0, SPAWNABLES.size() - 1);
     const tospawn = SPAWNABLES[i];
     return tospawn;
 }
 
-function destroyGroundCube(cubeModel: Model) {
+export function destroyGroundCube(cubeModel: Model) {
     const state = cubeModel.GetAttribute(CUBE_STATE_ID_ATTR);
     if (!typeIs(state, "string")) {
         return;
@@ -34,7 +41,7 @@ function destroyGroundCube(cubeModel: Model) {
     cubeModel.Destroy();
 }
 
-function tryCombine(cubeModel: Model, hitModel: Model) {
+export function tryCombine(cubeModel: Model, hitModel: Model) {
     const cooldownEnd = Workspace.GetAttribute(CUBE_COMBINE_COOLDOWN_END_ATTR); // this is wacky but surprisingly thread safe
     if (!typeIs(cooldownEnd, "number")) {
         return;
@@ -43,7 +50,7 @@ function tryCombine(cubeModel: Model, hitModel: Model) {
         return;
     }
     Workspace.SetAttribute(CUBE_COMBINE_COOLDOWN_END_ATTR, os.clock() + CUBE_COMBINE_COOLDOWN);
-    print(`trying to combine ${cubeModel.Name} + ${hitModel.Name}`);
+    //print(`trying to combine ${cubeModel.Name} + ${hitModel.Name}`);
     const recipe = COMBINING.FindFirstMatch(new TwoIngridientRecipeInput(cubeModel.Name, hitModel.Name));
     if (recipe === undefined) {
         return;
@@ -57,7 +64,7 @@ function tryCombine(cubeModel: Model, hitModel: Model) {
     destroyGroundCube(hitModel);
 }
 
-function addWorldCubeConnections(cubeModel: Model): void {
+export function addWorldCubeConnections(cubeModel: Model): void {
     const core = cubeModel.PrimaryPart;
     if (core === undefined) {
         warn(`CubeModel "${cubeModel.Name}" has no Core`);
@@ -75,7 +82,7 @@ function addWorldCubeConnections(cubeModel: Model): void {
 }
 
 /** creates a completely new unique cube at cframe */
-function spawnCubeAt(cubeKey: RegistryKey<CubeType>, cubeState: CubeState, cframe: CFrame): void {
+export function spawnCubeAt(cubeKey: RegistryKey<CubeType>, cubeState: CubeState, cframe: CFrame): void {
     const cubeName = cubeKey.Name();
     const model = FOLDER_CUBE_MODELS.FindFirstChild(cubeName, true) as Model;
     if (model === undefined) {
@@ -96,32 +103,32 @@ function spawnCubeAt(cubeKey: RegistryKey<CubeType>, cubeState: CubeState, cfram
     }
     addWorldCubeConnections(newModel);
     newModel.PivotTo(cframe);
-    newModel.Parent = FOLDER_CUBES;
+    newModel.Parent = FOLDER_WORLD_CUBES;
 }
 
-function spawnCubesLoop() {
+export function spawnCubesLoop() {
     while (true) {
+        const cubeCount = FOLDER_WORLD_CUBES.GetChildren().size();
+        if (cubeCount > CUBE_NATURAL_SPAWN_LIMIT) {
+            task.wait(1);
+            continue;
+        }
         const speedMult = Workspace.GetAttribute(CUBE_SPAWN_SPEED_MULT_ATTR);
         if (!typeIs(speedMult, "number")) {
             return;
         }
         const waitMult = 1 / speedMult;
-        task.wait(3 * waitMult);
+        if (cubeCount < CUBE_LOWCOUNT) {
+            task.wait(CUBE_LOWCOUNT_DELAY * waitMult);
+        } else if (cubeCount > CUBE_HIGHCOUNT) {
+            task.wait(CUBE_HIGHCOUNT_DELAY * waitMult);
+        } else {
+            task.wait(CUBE_MIDCOUNT_DELAY * waitMult);
+        }
         const spawnableState = getRandomSpawnableState();
         const key = CUBE_TYPES.Find(spawnableState.GetCubeType());
         if (key !== undefined) {
-            spawnCubeAt(key, spawnableState, new CFrame(0, 5, 0));
+            spawnCubeAt(key, spawnableState, new CFrame(math.random(-20, 20), 25, math.random(-20, 20)));
         }
     }
 }
-
-export {
-    initWorkspaceAttrs,
-    spawnCubeAt,
-    getRandomSpawnableState,
-    spawnCubesLoop,
-    MODEL_STATES,
-    CUBE_SPAWN_SPEED_MULT_ATTR,
-    CUBE_COMBINE_COOLDOWN_END_ATTR,
-    CUBE_COMBINE_COOLDOWN
-};

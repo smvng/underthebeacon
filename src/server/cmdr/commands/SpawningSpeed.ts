@@ -1,6 +1,6 @@
-import { CmdrCommandDefinition } from "shared/cmdr/Cmdr";
+import { ICmdrCommandDefinition } from "shared/cmdr/Cmdr";
 
-const SpawningSpeed: CmdrCommandDefinition = {
+const SpawningSpeed: ICmdrCommandDefinition = {
     Name: "spawningspeed",
     Description: "Set spawning speed multiplier",
     Group: "Sandbox",

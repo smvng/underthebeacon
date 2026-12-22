@@ -1,21 +1,21 @@
-import { CubeProperties } from "../CubeProperties";
+import { ICubeProperties } from "../ICubeProperties";
 import { CubeType } from "../CubeType";
 
-interface EffectCubeProperties {
+interface IEffectCubeProperties {
     effectLevel: number;
 }
 
-const DEFAULT_EFFECT_CUBE_PROPERTIES: EffectCubeProperties = {
+const DEFAULT_EFFECT_CUBE_PROPERTIES: IEffectCubeProperties = {
     effectLevel: 1
 };
 
 class EffectCubeType extends CubeType {
-    protected effectProperties: EffectCubeProperties;
+    protected effectProperties: IEffectCubeProperties;
 
-    constructor(properties: Partial<CubeProperties>, effectProperties: Partial<EffectCubeProperties>) {
+    constructor(properties: Partial<ICubeProperties>, effectProperties: Partial<IEffectCubeProperties>) {
         super(properties);
         this.effectProperties = { ...DEFAULT_EFFECT_CUBE_PROPERTIES, ...effectProperties };
     }
 }
 
-export { EffectCubeType, EffectCubeProperties, DEFAULT_EFFECT_CUBE_PROPERTIES };
+export { EffectCubeType, IEffectCubeProperties, DEFAULT_EFFECT_CUBE_PROPERTIES };

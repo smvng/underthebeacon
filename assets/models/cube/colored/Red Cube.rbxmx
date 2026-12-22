@@ -2,16 +2,16 @@
 	<Meta name="ExplicitAutoJoints">true</Meta>
 	<External>null</External>
 	<External>nil</External>
-	<Item class="Model" referent="RBX3CEBE97FE5A249FEA50E810C77E518CB">
+	<Item class="Model" referent="RBX413E492683B740B88F771EF2E8D6A372">
 		<Properties>
 			<Content name="ExplorerIconContent">
 				<null></null>
 			</Content>
 			<token name="LevelOfDetail">0</token>
 			<CoordinateFrame name="ModelMeshCFrame">
-				<X>0</X>
+				<X>-4.09999943</X>
 				<Y>0</Y>
-				<Z>5.0999999</Z>
+				<Z>10.6000023</Z>
 				<R00>1</R00>
 				<R01>0</R01>
 				<R02>0</R02>
@@ -30,15 +30,15 @@
 			</Vector3>
 			<token name="ModelStreamingMode">0</token>
 			<bool name="NeedsPivotMigration">false</bool>
-			<Ref name="PrimaryPart">RBXDF7E3E07CD074A818C7BD11B43D96FA3</Ref>
+			<Ref name="PrimaryPart">RBX31A69DD908EA467A82A6AAAAC69DC4E7</Ref>
 			<float name="ScaleFactor">1</float>
 			<SharedString name="SlimHash">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 			<SharedString name="SlimNormalizationData">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 			<OptionalCoordinateFrame name="WorldPivotData">
 				<CFrame>
-					<X>-15.7999983</X>
+					<X>-19.8999977</X>
 					<Y>0.500003994</Y>
-					<Z>0.699999809</Z>
+					<Z>6.19999981</Z>
 					<R00>1</R00>
 					<R01>0</R01>
 					<R02>0</R02>
@@ -53,12 +53,12 @@
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 			<bool name="DefinesCapabilities">false</bool>
-			<string name="Name">Wood Cube</string>
+			<string name="Name">Red Cube</string>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">5umqlMD6lIQfEKiS2gvAdA==</SharedString>
 		</Properties>
-		<Item class="Part" referent="RBXDF7E3E07CD074A818C7BD11B43D96FA3">
+		<Item class="Part" referent="RBX31A69DD908EA467A82A6AAAAC69DC4E7">
 			<Properties>
 				<token name="shape">1</token>
 				<token name="formFactorRaw">1</token>
@@ -73,9 +73,9 @@
 				<token name="BottomSurface">0</token>
 				<token name="BottomSurfaceInput">0</token>
 				<CoordinateFrame name="CFrame">
-					<X>-15.7999983</X>
+					<X>-19.8999977</X>
 					<Y>0.500003994</Y>
-					<Z>0.699999809</Z>
+					<Z>6.19999981</Z>
 					<R00>1</R00>
 					<R01>0</R01>
 					<R02>0</R02>
@@ -92,7 +92,7 @@
 				<bool name="CastShadow">true</bool>
 				<string name="CollisionGroup">Default</string>
 				<int name="CollisionGroupId">0</int>
-				<Color3uint8 name="Color3uint8">4286138896</Color3uint8>
+				<Color3uint8 name="Color3uint8">4286119938</Color3uint8>
 				<PhysicalProperties name="CustomPhysicalProperties">
 					<CustomPhysics>false</CustomPhysics>
 				</PhysicalProperties>
@@ -107,7 +107,7 @@
 				<token name="LeftSurfaceInput">0</token>
 				<bool name="Locked">false</bool>
 				<bool name="Massless">false</bool>
-				<token name="Material">512</token>
+				<token name="Material">256</token>
 				<string name="MaterialVariantSerialized"></string>
 				<CoordinateFrame name="PivotOffset">
 					<X>0</X>

@@ -1,6 +1,6 @@
-import { CmdrCommandDefinition } from "shared/cmdr/Cmdr";
+import { ICmdrCommandDefinition } from "shared/cmdr/Cmdr";
 
-const Test: CmdrCommandDefinition = {
+const Test: ICmdrCommandDefinition = {
     Name: "test",
     Aliases: [],
     Description: "test desc 123",

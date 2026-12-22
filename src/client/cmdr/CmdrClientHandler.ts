@@ -1,13 +1,12 @@
 import { ReplicatedStorage } from "@rbxts/services";
-import { CmdrClient } from "shared/cmdr/Cmdr";
-
-const CmdrModule = ReplicatedStorage.WaitForChild("CmdrClient") as ModuleScript;
+import { ICmdrClient } from "shared/cmdr/Cmdr";
 
 function initClientCmdr() {
-    if (CmdrModule === undefined) {
+    const cmdrModule = ReplicatedStorage.WaitForChild("ICmdrClient", 15) as ModuleScript;
+    if (cmdrModule === undefined) {
         return;
     }
-    const cmdr = require(CmdrModule) as CmdrClient;
+    const cmdr = require(cmdrModule) as ICmdrClient;
     cmdr.SetActivationKeys([Enum.KeyCode.F2]);
 }
 
