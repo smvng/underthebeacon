@@ -5,6 +5,9 @@
         "$className": "DataModel",
         "ServerScriptService": {
             "$className": "ServerScriptService",
+            "server_extra_packages": {
+                "$path": "ExtraPackages/Server"
+            },
             "server_packages": {
                 "$path": "ServerPackages"
             },
@@ -22,6 +25,9 @@
                         "$path": "node_modules/@rbxts"
                     }
                 }
+            },
+            "extra_packages": {
+                "$path": "ExtraPackages/Shared"
             },
             "packages": {
                 "$path": "Packages"

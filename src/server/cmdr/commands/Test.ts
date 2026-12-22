@@ -1,4 +1,4 @@
-import { CmdrCommandDefinition } from "shared/Cmdr";
+import { CmdrCommandDefinition } from "shared/cmdr/Cmdr";
 
 const Test: CmdrCommandDefinition = {
     Name: "test",

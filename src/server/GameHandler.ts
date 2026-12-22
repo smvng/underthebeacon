@@ -69,10 +69,10 @@ function startAsTutorial() {
     startAsGame();
 }
 
-function saveAsGame() {
+function exitAsGame() {
     if (ticker !== undefined) {
         ticker.Disconnect();
     }
 }
 
-export { startAsGame, startAsTutorial };
+export { startAsGame, startAsTutorial, exitAsGame };

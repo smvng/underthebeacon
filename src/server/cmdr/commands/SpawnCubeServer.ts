@@ -1,5 +1,5 @@
 import { spawnCubeAt } from "server/CubeHandler";
-import { CmdrCommand } from "shared/Cmdr";
+import { CmdrCommand } from "shared/cmdr/Cmdr";
 import { CUBE_TYPES } from "shared/cube/CubeTypeRegistry";
 
 const SpawnCubeServer: CmdrCommand = (ctx, tospawn) => {

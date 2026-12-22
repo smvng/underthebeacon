@@ -1,6 +1,6 @@
 import { Workspace } from "@rbxts/services";
 import { CUBE_SPAWN_SPEED_MULT_ATTR } from "server/CubeHandler";
-import { CmdrCommand } from "shared/Cmdr";
+import { CmdrCommand } from "shared/cmdr/Cmdr";
 
 const SpawningSpeedServer: CmdrCommand = (ctx, speedmult) => {
     if (!typeIs(speedmult, "number")) {

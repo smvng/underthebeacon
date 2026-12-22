@@ -1,4 +1,4 @@
-import { CmdrCommand } from "shared/Cmdr";
+import { CmdrCommand } from "shared/cmdr/Cmdr";
 
 const TestServer: CmdrCommand = (ctx, somearg) => {
     if (typeIs(somearg, "string")) {

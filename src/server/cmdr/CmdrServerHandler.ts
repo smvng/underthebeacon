@@ -1,5 +1,5 @@
 import { ServerScriptService } from "@rbxts/services";
-import { CmdrServer } from "shared/Cmdr";
+import { CmdrServer } from "shared/cmdr/Cmdr";
 
 const Generated = ServerScriptService.WaitForChild("server_generated"); // /src/server
 const Commands = Generated.WaitForChild("cmdr").WaitForChild("commands"); // /src/server/cmdr/commands

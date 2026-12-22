@@ -1,5 +1,5 @@
 import { ReplicatedStorage } from "@rbxts/services";
-import { CmdrClient } from "shared/Cmdr";
+import { CmdrClient } from "shared/cmdr/Cmdr";
 
 const CmdrModule = ReplicatedStorage.WaitForChild("CmdrClient") as ModuleScript;
 

@@ -1,4 +1,4 @@
-import { CmdrTypeDefintion } from "shared/Cmdr";
+import { CmdrTypeDefintion } from "shared/cmdr/Cmdr";
 import { CUBE_TYPES } from "shared/cube/CubeTypeRegistry";
 
 const Cube: CmdrTypeDefintion = (registry) => {
