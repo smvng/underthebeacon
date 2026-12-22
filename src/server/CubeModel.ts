@@ -4,7 +4,7 @@ import { FOLDER_CUBE_MODELS } from "./ServerFolders";
 const CUBE_MODEL_TAG = "CubeModel";
 const CUBE_GROUND_TICK_SPEED = "CubeGroundTickSpeed";
 const CUBE_HOLD_TICK_SPEED = "CubeHoldTickSpeed";
-const CUBE_STATE_ID = "StateId";
+const CUBE_STATE_ID_ATTR = "StateId";
 
 function checkCubeModels(): void {
     for (const cubeKey of CUBE_TYPES.GetKeys()) {
@@ -27,4 +27,4 @@ function checkCubeModels(): void {
     }
 }
 
-export { checkCubeModels, CUBE_MODEL_TAG, CUBE_GROUND_TICK_SPEED, CUBE_HOLD_TICK_SPEED, CUBE_STATE_ID };
+export { checkCubeModels, CUBE_MODEL_TAG, CUBE_GROUND_TICK_SPEED, CUBE_HOLD_TICK_SPEED, CUBE_STATE_ID_ATTR };

@@ -1,7 +1,7 @@
 import { Players, RunService } from "@rbxts/services";
-import { MODEL_STATES, spawnCubesLoop } from "./CubeHandler";
+import { initWorkspaceAttrs, MODEL_STATES, spawnCubesLoop } from "./CubeHandler";
 import { FOLDER_CUBES } from "shared/SharedFolders";
-import { CUBE_GROUND_TICK_SPEED, CUBE_HOLD_TICK_SPEED, CUBE_MODEL_TAG, CUBE_STATE_ID } from "./CubeModel";
+import { CUBE_GROUND_TICK_SPEED, CUBE_HOLD_TICK_SPEED, CUBE_MODEL_TAG, CUBE_STATE_ID_ATTR } from "./CubeModel";
 import { initServerCmdr } from "./cmdr/CmdrServerHandler";
 
 function tick(): void {
@@ -13,7 +13,7 @@ function tick(): void {
         if (!typeIs(groundTickSpeed, "number")) {
             return;
         }
-        const cubeStateId = cubeModel.GetAttribute(CUBE_STATE_ID);
+        const cubeStateId = cubeModel.GetAttribute(CUBE_STATE_ID_ATTR);
         if (!typeIs(cubeStateId, "string")) {
             return;
         }
@@ -48,15 +48,18 @@ function tick(): void {
     }
 }
 
+let ticker: RBXScriptConnection | undefined = undefined;
+
 function loadPlayer(player: Player): void {
     print(`Loading player ${player.Name}`);
 }
 
 function startAsGame() {
     print("Loading Game");
+    initWorkspaceAttrs();
     Players.PlayerAdded.Connect(loadPlayer);
     Players.GetPlayers().forEach(loadPlayer);
-    RunService.Heartbeat.Connect(tick);
+    ticker = RunService.Heartbeat.Connect(tick);
     coroutine.wrap(spawnCubesLoop)();
     initServerCmdr();
 }
@@ -64,6 +67,12 @@ function startAsGame() {
 function startAsTutorial() {
     print("Loading Tutorial");
     startAsGame();
+}
+
+function saveAsGame() {
+    if (ticker !== undefined) {
+        ticker.Disconnect();
+    }
 }
 
 export { startAsGame, startAsTutorial };

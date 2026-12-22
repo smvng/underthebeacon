@@ -1,10 +1,16 @@
 class RegistryKey<T extends defined> {
+    protected keyid: string;
     protected keyname: string;
     protected keyvalue: T;
 
     constructor(keyname: string, keyvalue: T) {
-        this.keyname = keyname;
+        this.keyid = keyname.lower().gsub(" ", "")[0];
         this.keyvalue = keyvalue;
+        this.keyname = keyname;
+    }
+
+    Id(): string {
+        return this.keyid;
     }
 
     Name(): string {
@@ -27,7 +33,7 @@ class Registry<T extends defined> {
 
     Register(name: string, value: T): RegistryKey<T> {
         const key = new RegistryKey<T>(name, value);
-        this.regmap.set(name, key);
+        this.regmap.set(key.Id(), key);
         this.values.push(key);
         return key;
     }
@@ -42,10 +48,10 @@ class Registry<T extends defined> {
         return undefined;
     }
 
-    Get(name: string): RegistryKey<T> | undefined {
-        const v = this.regmap.get(name);
+    Get(keyid: string): RegistryKey<T> | undefined {
+        const v = this.regmap.get(keyid);
         if (v === undefined) {
-            error(`"${name}" not found in registry ${this.regname}`);
+            error(`"${keyid}" not found in registry ${this.regname}`);
         }
         return v;
     }

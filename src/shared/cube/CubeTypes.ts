@@ -6,7 +6,7 @@ import { EffectCubeType } from "./cubes/EffectCubeType";
 print("Registering Cubes");
 
 // this should prob be done with export const ALLCUBES = {TEST_CUBE: ...};
-export const TEST_CUBE = CUBE_TYPES.Register("Test Cube", new CubeType({ groundTickSpeed: 1 }));
+export const TEST_CUBE = CUBE_TYPES.Register("Test Cube", new CubeType({}));
 // colored cubes
 export const RED_CUBE = CUBE_TYPES.Register("Red Cube", new CubeType({}));
 // ice/water

@@ -1,5 +1,5 @@
 type CmdrGroup = "Developer" | "Sandbox" | "DefaultUtil" | "DefaultAdmin" | "Help" | "UserAlias";
-type CmdrType = "player" | "players" | "string" | "cube";
+type CmdrType = "player" | "players" | "string" | "boolean" | "number" | "cube";
 
 type CmdrTypeDefintion = (registry: CmdrRegistry) => void;
 
